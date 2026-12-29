@@ -62,7 +62,16 @@ Mở `blender/renders/stills/`, bạn sẽ thấy 20 ảnh như hình đầu tra
    Script đã đặt sẵn 15 hình mỗi giây. Lúc ghép, FFmpeg nhân đôi lên 30.
 8. **Ghép hình, tiếng, phụ đề:** xem `blender/make_final.py` (tập 1) và `tap2/make_final.py` (tập 2).
 
-Bước 8 và cả thư mục `tap2` cần thư mục studio riêng (`growkaz-stickman-studio/...`, nơi để `words.json` và file tiếng đã trộn), phần này không có trong bộ. Đặt `STUDIO_DIR` trong `2.5D_scripts/.env` trỏ tới thư mục đó trên máy bạn (xem `.env.example`); không đặt thì script tìm ở `2.5D_scripts/growkaz-stickman-studio`. Mình mới chạy thử tới bước ảnh thử của tập 1 trên Blender 5.2; tập 2 chưa kiểm.
+Bước 8 và cả thư mục `tap2` cần thư mục studio riêng (`growkaz-stickman-studio/...`, nơi để `words.json` và file tiếng đã trộn), phần này không có trong bộ. Đặt `STUDIO_DIR` trong `2.5D_scripts/.env` trỏ tới thư mục đó trên máy bạn (xem `.env.example`); không đặt thì script tìm ở `2.5D_scripts/growkaz-stickman-studio`. Kết quả kiểm thử thật của bản dọn đường dẫn/cấu hình được ghi ở mục dưới; tập 2 và bước ghép phim chưa kiểm vì thiếu thư mục studio ngoài repo.
+
+## Kết quả kiểm thử
+
+Ngày 29/12/2026, commit `9e42ecda51ffed75a23272a5af781c39432c0d5f` đã được kiểm thử trên Windows 11 24H2 (build 26100.9711) với Blender 5.3.1:
+
+- `paths.py` biên dịch không lỗi; `STUDIO_DIR` mặc định trỏ tương đối tới `growkaz-stickman-studio`, không còn phụ thuộc đường dẫn `D:` cứng.
+- Tìm đúng phông `seguibl.ttf`, `consolab.ttf` và phông phụ đề Segoe UI Black.
+- `make_chars.py` và `make_textures.py` chạy xong; `build_scene.py` tạo được `episode.blend`; `stills.py` render đủ 20/20 ảnh thử s01–s20.
+- Chưa kiểm tập 2 và bước ghép phim vì cần thư mục studio ngoài repo, gồm `words.json` và file tiếng không có trong bộ này.
 
 ## Dùng với AI
 
