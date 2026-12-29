@@ -6,7 +6,9 @@ Nhân vật là ảnh phẳng, đứng trong căn phòng 3D có đèn, có bóng
 
 Ảnh trên dựng thẳng từ code trong thư mục `2.5D_scripts`, chưa chỉnh gì.
 
-**Nguồn gốc:** bộ script do một bạn làm hoạt hình 2.5D phát cho cộng đồng ("comment chữ code, tôi gửi bạn bộ script"). Mình đăng lại nguyên bản và viết thêm hướng dẫn. Tác giả muốn ghi tên hoặc gỡ xuống thì mở Issue, mình làm ngay. Bộ gốc không kèm giấy phép, nên trước khi bán lại hoặc đóng gói thành sản phẩm hãy hỏi tác giả.
+**Tác giả bộ script: Nhật Ký Sinh Tồn 15 Ngày Của Lộc** ([bài gốc trong nhóm Facebook](https://www.facebook.com/groups/1385451906420187/permalink/1721260039506037/)). Cảm ơn bạn đã chia sẻ cho cộng đồng.
+
+**Nguồn gốc:** bộ script do bạn ấy phát cho cộng đồng ("comment chữ code, tôi gửi bạn bộ script"). Mình đăng lại nguyên bản và viết thêm hướng dẫn. Tác giả muốn ghi tên hoặc gỡ xuống thì mở Issue, mình làm ngay. Bộ gốc không kèm giấy phép, nên trước khi bán lại hoặc đóng gói thành sản phẩm hãy hỏi tác giả.
 
 ## Cần gì
 
