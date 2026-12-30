@@ -22,7 +22,7 @@ Nhân vật là ảnh phẳng, đứng trong căn phòng 3D có đèn, có bóng
 | AI viết code (Claude Code, Codex...) | không, nhưng nên có | tùy gói |
 | Khóa API Gemini | **không** | chỉ cần nếu muốn AI viết lời hoặc đọc giọng tự động |
 
-Không có card đồ họa vẫn chạy được, chỉ lâu hơn.
+Không có card đồ họa không có nghĩa là máy nào cũng render EEVEE headless được: trên máy Linux thiếu `libEGL.so.1`, EEVEE chạy nền (`blender -b`) có thể abort. Xem số đo thật ở mục “Môi trường render đã đo” bên dưới trước khi mặc định render đầy đủ trên máy không GPU.
 
 ## Chạy thử
 
@@ -100,3 +100,15 @@ Cách nhanh nhất cho người không viết code: mở thư mục này bằng 
 ## Giữ an toàn cho khóa
 
 File `.env` đã nằm trong `.gitignore` nên không bị đẩy lên GitHub. Lỡ để lộ khóa thì vào trang của dịch vụ xóa khóa đó và tạo khóa mới, xóa file trên GitHub là không đủ.
+
+## Môi trường render đã đo
+
+Fork `Tziew2311/hoat-hinh-2.5d-blender` là repo làm việc chính; phía Trieu review/merge các PR tiếp theo. Thư mục studio ngoài repo cho tập 2/ghép phim hiện chưa có.
+
+| Môi trường | Blender | Kết quả đo thật |
+|---|---|---|
+| Máy Muse phía Yuht Pham, không GPU | 5.2.4 LTS portable | Thiếu `libEGL.so.1` nên EEVEE headless không render được. Cycles CPU 360×640, 16 samples kèm Freestyle khoảng 22 giây/frame ở cảnh thử. |
+| Máy Muse phía Trieu, không GPU | 5.2.5 LTS portable | EEVEE headless trực tiếp abort do thiếu `libEGL.so.1`. Qua Xvfb/software GL, cảnh tập 1 frame 500–509, 1080×1920, Freestyle bật, TAA samples 8, shadows bật: 66,12 giây/frame (chỉ đại diện đoạn frame này). |
+| Windows 11 phía Trieu | 5.3.1 | Đã đạt cấu hình và render đủ 20/20 stills tập 1. Chưa đo giây/frame trên Windows; tập 2/ghép phim chưa kiểm vì thiếu thư mục studio. |
+
+Hai máy Muse Linux hợp dựng cảnh, kiểm tra `.blend` và render stills, không hợp render EEVEE đầy đủ 1080×1920. Windows 11 + Blender 5.3.1 phía Trieu là mốc render chính.
